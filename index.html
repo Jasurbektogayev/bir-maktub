@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bir Maktub — maktubingiz konvertda</title>
+<meta name="description" content="Yuragingizdagi so‘zlarni chiroyli maktubga aylantiring va havola orqali yuboring. Konvert ochilganda — hissiyot boshlanadi.">
+<meta name="theme-color" content="#c2456b">
+<meta property="og:type" content="website"><meta property="og:title" content="Bir Maktub"><meta property="og:description" content="Sizga maktub bor — ochish uchun bosing 💌">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💌%3C/text%3E%3C/svg%3E">
+<script src="firebase-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Caveat:wght@500;700&family=Manrope:wght@400;600;800&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f3;--ink:#2b2228;--mut:#7d6f77;--ac:#c2456b;--card:#fff;--ln:#eadfe3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17121a;--ink:#f3e9ee;--mut:#a899a2;--card:#221a26;--ln:#382d3d;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0 0 .4em;line-height:1.15}
+.w{max-width:760px;margin:0 auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 0 14px}
+.logo{font:700 24px 'Playfair Display',serif;cursor:pointer;color:var(--ac)}
+.btn{border:0;border-radius:999px;padding:13px 22px;font:700 15px Manrope,sans-serif;cursor:pointer;background:var(--ac);color:#fff;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.96)}.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ln)}.btn.sm{padding:8px 14px;font-size:13px}.btn[disabled]{opacity:.5}
+.hero{text-align:center;padding:42px 6px 28px;background:radial-gradient(circle at 50% 0,#f6c9d633,transparent 65%)}
+.hero h1{font-size:clamp(38px,11vw,64px)}.hero p{color:var(--mut);max-width:480px;margin:0 auto 22px}
+.env-ico{font-size:64px;animation:fl 3s ease-in-out infinite;display:block}
+@keyframes fl{50%{transform:translateY(-10px) rotate(4deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.card{background:var(--card);border:1.5px solid var(--ln);border-radius:20px;padding:16px;animation:up .5s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.card.pick{cursor:pointer;text-align:center}.card.pick.on{border-color:var(--ac);box-shadow:0 0 0 3px #c2456b33}
+.card .e{font-size:30px}.sec{margin:26px 0 8px}.sec small{color:var(--mut)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--ln);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+textarea{min-height:150px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.mem-hero{background:linear-gradient(135deg,#ffe3ec,#ffeccf);color:#3b2a30;border-radius:22px;padding:18px;margin:14px 0}
+.ph{display:grid;grid-template-columns:70px 1fr;gap:10px;margin:8px 0;align-items:start}.ph img{width:70px;height:70px;object-fit:cover;border-radius:12px}
+/* letter themes */
+.L{border-radius:18px;padding:28px 22px;position:relative;overflow:hidden;box-shadow:0 18px 50px #0003;animation:up .6s both}
+.L h2{font-size:30px}.L .b{white-space:pre-wrap;font-size:19px;line-height:1.75}.L .sg{margin-top:18px;text-align:right;font:700 28px Caveat,cursive}
+.t-pink{background:linear-gradient(160deg,#ffe0ea,#ffc2d6);color:#5a1a35;font-family:'Playfair Display',serif}
+.t-gold{background:#0f0f12;color:#e8d29a;border:2px solid #c9a24b;font-family:'Playfair Display',serif}
+.t-vint{background:#f0e1bf repeating-linear-gradient(0deg,#0000 0 27px,#a8803c18 27px 28px);color:#4a3418;font-family:Caveat,cursive;border:6px double #b08a4c}.t-vint .b{font-size:24px}
+.t-min{background:#fff;color:#111;border:1px solid #ddd;font-family:Manrope,sans-serif}
+.t-star{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,#0000),radial-gradient(2px 2px at 70% 20%,#fff,#0000),radial-gradient(1.5px 1.5px at 40% 80%,#fff,#0000),radial-gradient(2px 2px at 85% 65%,#fff,#0000),linear-gradient(180deg,#0b1030,#2a1b5e);color:#eef0ff;font-family:'Playfair Display',serif}
+.t-fun{background:linear-gradient(135deg,#fff3a8,#ffb3d1 45%,#a8e6ff);color:#3a2150;font-family:Caveat,cursive;border:4px dashed #ff7eb6}.t-fun .b{font-size:24px}
+.col{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.col figure{margin:0;background:#fff;color:#333;padding:7px 7px 10px;border-radius:6px;box-shadow:0 6px 18px #0003;font:600 14px Caveat,cursive;transform:rotate(-2deg)}
+.col figure:nth-child(even){transform:rotate(2.5deg)}.col img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.col small{display:block;opacity:.6;font:12px Manrope}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sw{height:56px;border-radius:12px;cursor:pointer;border:3px solid transparent;font:700 11px Manrope;display:flex;align-items:end;justify-content:center;padding:3px;text-align:center}
+.sw.on{border-color:var(--ac)}
+/* envelope */
+.stage{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.env{position:relative;width:min(88vw,340px);height:220px;cursor:pointer;perspective:900px;transition:.9s}
+.env .bk{position:absolute;inset:0;background:#d98fa5;border-radius:10px;box-shadow:0 20px 40px #0003}
+.env .ft{position:absolute;inset:0;background:linear-gradient(135deg,#e9a5b9 50%,#0000 50%),linear-gradient(225deg,#f0b6c8 50%,#0000 50%);border-radius:10px;z-index:3}
+.env .fl{position:absolute;left:0;right:0;top:0;height:120px;background:#c9738f;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s,z-index 0s .4s;z-index:4}
+.env .sl{position:absolute;left:50%;top:92px;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#b0213f;color:#fff;display:grid;place-items:center;z-index:5;font-size:22px;transition:opacity .4s;box-shadow:0 3px 8px #0005}
+.env .pp{position:absolute;left:12px;right:12px;top:12px;bottom:12px;background:#fffaf0;border-radius:6px;z-index:2;transition:transform .9s .5s}
+.env.open .fl{transform:rotateX(180deg);z-index:1}.env.open .sl{opacity:0}.env.open .pp{transform:translateY(-70px)}.env.open{opacity:0;transform:scale(.9) translateY(30px);transition:.9s 1.3s}
+.hint{color:var(--mut);animation:fl 2s infinite}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:99px;z-index:99;font-size:14px}
+.t-gul{background:linear-gradient(160deg,#eaffe6,#fff0f6);color:#2d4a2b;font-family:'Playfair Display',serif;border:3px solid #9ad18b}
+.t-yurak{background:linear-gradient(160deg,#ff9fb8,#e0457b);color:#fff;font-family:Caveat,cursive}.t-yurak .b{font-size:24px}
+.t-sakura{background:linear-gradient(180deg,#fff,#ffe9f1);color:#6b2a45;font-family:'Playfair Display',serif;border:2px solid #ffc7da}
+.t-tong{background:linear-gradient(180deg,#ffd29d,#ffb3a7 55%,#c9a7ff);color:#3d2230;font-family:'Playfair Display',serif}
+.L{animation:unf 1s both;transform-origin:top}.L>*{position:relative;z-index:1}
+@keyframes unf{from{opacity:0;transform:translateY(40px) scale(.92) rotateX(30deg)}to{opacity:1;transform:none}}
+@keyframes rv{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes sw{50%{transform:translateY(-16px) rotate(14deg) scale(1.15)}}
+.L>.fx,.L>.cn{position:absolute}.fx{inset:0;pointer-events:none;overflow:hidden;z-index:0}.fx i{position:absolute;font-style:normal;opacity:.4;animation:sw 6s ease-in-out infinite}
+.cn{font-size:44px;pointer-events:none;animation:sw 5s ease-in-out infinite;z-index:1}.cn.tl{top:6px;left:8px}.cn.tr{top:6px;right:8px}.cn.bl{bottom:6px;left:8px}.cn.br{bottom:6px;right:8px}
+.dv{text-align:center;letter-spacing:.4em;opacity:.75;margin:16px 0}
+.b span{display:block;min-height:1em;opacity:0;animation:rv .8s both}#pv .b span{opacity:1;animation:none}
+.cf{position:fixed;bottom:-40px;z-index:90;pointer-events:none;animation:fly 3.5s ease-out forwards}@keyframes fly{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.hero{position:relative;overflow:hidden}.hero>*:not(.fx):not(.cn){position:relative;z-index:1}.tpl{display:grid;gap:8px;margin-top:6px}
+.hide{display:none!important}.mut{color:var(--mut)}
+
+.ic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}.ic svg{width:100%;height:100%;display:block}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Dancing Script',cursive;font-size:32px}
+.card .e{width:46px;height:46px;margin:0 auto 6px}.card .e svg,.env-ico svg,.ty svg,.mem-hero .ico svg{width:100%;height:100%;display:block}
+.env-ico{width:92px;height:92px;margin:0 auto 8px}
+.L{padding:38px 30px 46px;--c:#c2456b}
+.L::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 15% 0,#ffffff55,#0000 55%),repeating-linear-gradient(45deg,#0000 0 3px,#00000008 3px 4px)}
+.cn{width:62px;height:62px;color:var(--c);animation:none;font-size:0}.cn svg{width:100%;height:100%;display:block}
+.cn.tl{top:8px;left:8px}.cn.tr{top:8px;right:8px;transform:scaleX(-1)}.cn.bl{bottom:8px;left:8px;transform:scaleY(-1)}.cn.br{bottom:8px;right:8px;transform:scale(-1)}
+.fx i{display:block;opacity:.5}.fx i svg,.cf svg{width:100%;height:100%;display:block}
+.tp{display:flex;justify-content:space-between;align-items:flex-start;padding:0 24px;margin-bottom:6px}
+.ty{width:46px;height:46px}.rt{display:flex;gap:8px;align-items:flex-start;color:var(--c)}.st{width:38px;transform:rotate(5deg)}.pa{width:76px;margin-top:6px;transform:rotate(-3deg)}.st svg,.pa svg{width:100%;display:block}
+.L .hd{text-align:center;font-size:32px;margin-top:4px}
+.dv{color:var(--c);width:72%;max-width:240px;margin:10px auto;letter-spacing:0;opacity:.9}.dv svg{width:100%;display:block}
+.L .b{font-size:19px;line-height:1.8}
+.t-vint .b,.t-fun .b,.t-yurak .b{font-size:25px}
+.t-pink .b,.t-sakura .b,.t-gul .b,.t-tong .b,.t-min .b{font-family:Lora,Georgia,serif;font-style:italic;font-size:18px}
+.t-gold .b,.t-star .b{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;font-weight:600}
+.L .sg{font:700 36px 'Dancing Script',cursive;text-align:center;margin:0}
+.fo{text-align:center;margin-top:10px;animation:rv 1s both}.sr{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:6px}
+.seal{width:70px;height:70px;filter:drop-shadow(0 4px 5px #0005);transform:rotate(-8deg);animation:stp .7s cubic-bezier(.3,1.6,.5,1) both}.seal svg,.kiss svg{width:100%;display:block}.kiss{width:50px;transform:rotate(-14deg)}
+@keyframes stp{from{opacity:0;transform:scale(2.4) rotate(-40deg)}}
+#pv .fo,#pv .seal{animation:none}
+.col figure{position:relative;padding-top:12px}.tape{position:absolute;top:-12px;left:50%;width:56px;margin-left:-28px;transform:rotate(-3deg);z-index:2}.tape svg{width:100%;display:block}
+.sw{height:92px;position:relative;overflow:hidden;border-radius:14px;outline:3px solid transparent;outline-offset:2px}.sw.on{outline-color:var(--ac)}
+.sw .sc{position:absolute;top:2px;left:2px;width:36px;color:var(--c)}.sw .ss{position:absolute;top:8px;right:8px;width:28px}.sw svg{display:block;width:100%}
+.sw .sn{position:relative;background:#fffe;color:#2b2228;border-radius:8px;padding:2px 7px;font:700 11px Manrope,sans-serif;margin-bottom:4px}
+.hint{font:600 25px 'Dancing Script',cursive;text-align:center;padding:0 12px}
+.stage{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c,#c2456b) 14%,transparent),transparent 65%)}
+.env{--ec:#d98fa5}.env .bk{background:var(--ec)}
+.env .ft{background:linear-gradient(135deg,color-mix(in srgb,var(--ec) 70%,#fff) 50%,#0000 50%),linear-gradient(225deg,color-mix(in srgb,var(--ec) 60%,#fff) 50%,#0000 50%)}
+.env .fl{background:color-mix(in srgb,var(--ec) 82%,#000)}
+.env .sl{width:64px;height:64px;margin-left:-32px;top:88px;background:none;box-shadow:none;display:block}.env .sl svg{width:100%;filter:drop-shadow(0 4px 5px #0006)}
+.env .ad{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;z-index:3}
+.env .lbl{background:#fffaf0;color:#3a2a2f;padding:6px 14px;border-radius:4px;font:600 22px 'Dancing Script',cursive;transform:rotate(-2deg);box-shadow:0 2px 6px #0003}
+.env .stp{position:absolute;right:12px;top:10px;width:46px;z-index:5;color:#6b5a4a;transform:rotate(6deg)}.env .pab{position:absolute;left:12px;top:12px;width:76px;z-index:5}
+.env .stp svg,.env .pab svg{width:100%;display:block}
+
+.stage{position:relative}.snb{position:absolute;top:0;right:0;z-index:6}
+.env,.roll{transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-8deg);animation:sway 5s ease-in-out infinite;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .7s;will-change:transform}
+@keyframes sway{50%{transform:rotateX(6deg) rotateY(8deg) translateY(-6px)}}
+.env.go,.roll.go{animation:none;transform:rotateX(0) rotateY(0) scale(1.06)}.m-cinema .env.go,.m-cinema .roll.go{transform:scale(1.25)}
+.env.out,.roll.out{opacity:0;transform:scale(.92) translateY(30px)}
+.env.op .fl{transform:rotateX(180deg);z-index:1}.env .pp{transition:transform .9s cubic-bezier(.3,.8,.3,1);background:repeating-linear-gradient(#0000 0 14px,#0001 14px 15px),#fffaf0}.env.up .pp{transform:translateY(-110px)}
+.sl{position:absolute;left:50%;width:64px;height:64px;margin-left:-32px;z-index:5}.sl svg{width:100%;display:block;filter:drop-shadow(0 4px 5px #0006)}
+.sl .h1,.sl .h2{position:absolute;inset:0;transition:transform .6s cubic-bezier(.4,0,.8,.4),opacity .5s .15s}
+.sl .h1{clip-path:polygon(0 0,62% 0,46% 35%,58% 65%,44% 100%,0 100%)}.sl .h2{clip-path:polygon(62% 0,100% 0,100% 100%,44% 100%,58% 65%,46% 35%)}
+.go .sl .h1{transform:translate(-16px,22px) rotate(-24deg);opacity:0}.go .sl .h2{transform:translate(16px,26px) rotate(26deg);opacity:0}
+.roll{position:relative;width:min(88vw,340px);height:84px;border-radius:42px;cursor:pointer;background:linear-gradient(#e9d6a8,#f6ebc9 40%,#cdb27a);box-shadow:0 18px 30px #0003,inset 0 0 0 3px #b0925a}
+.roll .sl{top:10px}.roll .lbl{position:absolute;left:0;right:0;bottom:-38px;margin:auto;width:max-content;background:#fffaf0;color:#3a2a2f;padding:4px 12px;border-radius:4px;font:600 22px 'Dancing Script',cursive}
+.m-cinema.stage{background:radial-gradient(circle at 50% 40%,#46283a,#0b070c 72%);border-radius:24px;padding:10px}.m-cinema .hint{color:#e7d3db}.m-cinema .snb{color:#e7d3db}
+@keyframes unf{from{opacity:0;transform:perspective(900px) rotateX(-75deg) translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+.L{will-change:transform,opacity}
+.m-cinema .L{animation:cin 2s both}@keyframes cin{from{opacity:0;filter:blur(14px);transform:scale(1.15)}to{opacity:1;filter:none;transform:none}}
+.m-scroll .L{animation:unr 1.7s cubic-bezier(.3,.7,.2,1) both;border-top:14px solid #8b6a35;border-bottom:14px solid #8b6a35}@keyframes unr{from{clip-path:inset(0 0 calc(100% - 46px) 0)}to{clip-path:inset(0)}}
+.m-memory .L{display:flex;flex-direction:column}.m-memory .L>.tp{order:0}.m-memory .L>.hd{order:1}.m-memory .L>.dv1{order:2}.m-memory .L>.col{order:3}.m-memory .L>.b{order:4}.m-memory .L>.dv2{order:5}.m-memory .L>.fo{order:6}.m-memory .L>.sx{order:7}
+.m-memory .col figure{animation:drp .9s cubic-bezier(.3,1.4,.5,1) both}.m-memory .col figure:nth-child(2){animation-delay:.4s}.m-memory .col figure:nth-child(3){animation-delay:.8s}.m-memory .col figure:nth-child(4){animation-delay:1.2s}
+@keyframes drp{from{opacity:0;translate:0 -120px;rotate:-14deg;scale:1.2}}
+.cf.dn{bottom:auto;top:-50px;animation-name:fall}@keyframes fall{to{transform:translateY(115vh) rotate(200deg);opacity:0}}
+.sx{text-align:center;margin-top:18px;animation:rv 1s both;animation-delay:calc(var(--d,0s) + 3s)}.sx .btn{background:#ffffff26;color:inherit;border:1.5px dashed currentColor}
+.note{display:none;margin-top:12px;padding:16px 18px;background:#fffaf0;color:#4a3418;border-radius:6px;font:700 26px/1.35 'Dancing Script',cursive;box-shadow:0 6px 18px #0003;transform:rotate(-1.5deg)}
+.note.show{display:block;animation:nt 1s cubic-bezier(.3,1.3,.5,1) both}@keyframes nt{from{opacity:0;transform:scale(.6) rotate(8deg)}}
+.end{text-align:center;margin-top:20px}.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.modes .card{padding:12px}
+@media(prefers-reduced-motion:reduce){.env,.roll,.fx i{animation:none!important}}
+
+.pg{animation:up .5s both}.pg h1{font-size:34px}.pg .card{margin:14px 0}.pg h3{font-size:21px}.ab-h{text-align:center;padding:6px 0 2px}.ab-h .env-ico{width:64px;margin:0 auto 8px}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.soc a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);text-decoration:none;font:700 14px Manrope,sans-serif;transition:transform .15s,border-color .2s,color .2s}.soc a svg{width:20px;height:20px}.soc a:active{transform:scale(.96)}.soc .instagram:hover{color:#d62976;border-color:#d62976}.soc .telegram:hover{color:#229ed9;border-color:#229ed9}
+.soc.sm{justify-content:center;margin:0 0 10px}.soc.sm a{padding:9px}.soc.sm a span{display:none}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{border:1.5px solid var(--ln);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 13px Manrope,sans-serif;cursor:pointer}.chip.on{border-color:var(--ac);color:var(--ac);box-shadow:0 0 0 3px #c2456b22}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pg .grid{grid-template-columns:repeat(3,1fr);gap:8px}.pg .grid .card{padding:12px 8px;text-align:center;margin:0}.pg .grid .card p{font-size:12px!important}
+#fw{padding-top:0}.ft2{margin-top:30px;padding:22px 0 14px;border-top:1px solid var(--ln);text-align:center;font-size:13px;color:var(--mut)}.ft2 p{margin:6px 0}.fl2{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.lk{background:none;border:0;padding:0;color:var(--ink);font:600 13px Manrope,sans-serif;cursor:pointer}.lk:hover{color:var(--ac)}.ver{display:inline-block;font-size:11px;border:1px solid var(--ln);border-radius:999px;padding:1px 10px;color:var(--mut)}
+</style></head><body><div class="w" id="app"></div><div class="w" id="fw"></div>
+<script>
+/* Firebase adapteri: ilova db.collection('letters')... chaqiruvlarini Firestore'ga ulaydi */
+const FBV='10.14.1';let _fb;
+function fb(){return _fb||(_fb=(async()=>{
+if(typeof FIREBASE_CONFIG==='undefined'||/YOUR_/.test(FIREBASE_CONFIG.apiKey))throw new Error('firebase-config.js to‘ldirilmagan');
+const B=`https://www.gstatic.com/firebasejs/${FBV}/`,[A,Au,Fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+const app=A.initializeApp(FIREBASE_CONFIG),auth=Au.getAuth(app),fs=Fs.getFirestore(app);
+await auth.authStateReady();if(!auth.currentUser)await Au.signInAnonymously(auth);
+const w=s=>({id:s.id,exists:s.exists(),data:()=>s.data()});
+const db={collection:c=>({doc:id=>({get:async()=>w(await Fs.getDoc(Fs.doc(fs,c,id))),set:d=>Fs.setDoc(Fs.doc(fs,c,id),d),delete:()=>Fs.deleteDoc(Fs.doc(fs,c,id))}),where:(f,o,v)=>({get:async()=>({docs:(await Fs.getDocs(Fs.query(Fs.collection(fs,c),Fs.where(f,o,v)))).docs.map(w)})})})};
+return{db,user:{id:async()=>auth.currentUser.uid}}})().catch(e=>{console.warn('Firebase:',e);_fb=null;throw e}));return _fb}
+window.claude={use:async n=>{const F=await fb();return n==='db'?F.db:F.user}};
+
+const SVG_PACK = {
+  seals: {
+    heart_wax: `<svg viewBox="0 0 60 60" fill="none"><path d="M30 4C35 4 38 6 42 7C47 8 51 11 53 15C55 19 56 24 56 29C56 35 55 39 52 43C49 47 45 52 41 54C37 56 32 56 28 56C22 56 18 54 13 51C9 47 6 43 4 38C3 32 3 27 5 21C7 16 11 11 15 8C20 5 24 4 30 4Z" fill="#9e1936"/><circle cx="30" cy="30" r="19" fill="#c22546" stroke="#7a1027" stroke-width="1.5"/><path d="M30 39C30 39 20 33 20 26.2C20 23.2 22.3 21 25 21C27 21 28.9 22.1 30 23.8C31.1 22.1 33 21 35 21C37.7 21 40 23.2 40 26.2C40 33 30 39 30 39Z" fill="#ffd6e0"/></svg>`,
+    crown_wax: `<svg viewBox="0 0 60 60" fill="none"><path d="M30 3C36 4 40 6 45 8C50 10 54 14 55 19C57 25 56 31 55 37C53 43 49 48 44 52C39 55 33 57 27 56C21 55 15 52 11 47C7 42 4 36 4 30C4 23 6 17 10 12C14 7 22 2 30 3Z" fill="#b8860b"/><circle cx="30" cy="30" r="19" fill="#daa520" stroke="#8b6508" stroke-width="1.5"/><path d="M19 36H41L43 23L35 28L30 20L25 28L17 23L19 36Z" fill="#fff3b0"/></svg>`,
+    rose_wax: `<svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="26" fill="#7209b7"/><circle cx="30" cy="30" r="20" fill="#9d4edd" stroke="#560bad" stroke-width="1.5"/><path d="M30 18C34 18 38 21 38 26C38 31 34 35 30 35C26 35 22 31 22 26C22 21 26 18 30 18Z" stroke="#f3d5ff" stroke-width="2"/><path d="M30 22C32 22 34 24 34 26.5C34 29 32 31 30 31C28 31 26 29 26 26.5C26 24 28 22 30 22Z" fill="#f3d5ff"/><path d="M30 35V43M30 39L25 37M30 40L35 38" stroke="#f3d5ff" stroke-width="2" stroke-linecap="round"/></svg>`,
+    star_wax: `<svg viewBox="0 0 60 60" fill="none"><path d="M30 4C37 4 43 7 48 12C53 17 56 23 56 30C56 37 53 43 48 48C43 53 37 56 30 56C23 56 17 53 12 48C7 43 4 37 4 30C4 23 7 17 12 12C17 7 23 4 30 4Z" fill="#1d3557"/><circle cx="30" cy="30" r="19" fill="#2b4c7e" stroke="#14243b" stroke-width="1.5"/><path d="M30 16L33.5 25.5L43.5 26L35.8 32.3L38.3 42L30 36.5L21.7 42L24.2 32.3L16.5 26L26.5 25.5L30 16Z" fill="#ffd166"/></svg>`
+  },
+  corners: {
+    vintage_scroll: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 60V16C4 9.37 9.37 4 16 4H60"/><path d="M12 52V22C12 16.48 16.48 12 22 12H52" stroke-opacity="0.55"/><path d="M4 32C14 32 32 14 32 4"/><circle cx="16" cy="16" r="3" fill="currentColor"/><path d="M22 22L28 28M22 28L28 22" stroke-width="1.4"/></svg>`,
+    floral_branch: `<svg viewBox="0 0 72 72" fill="none"><path d="M8 64C12 38 28 16 64 8" stroke="#6b9e63" stroke-width="2" stroke-linecap="round"/><path d="M22 36C14 34 10 26 16 22C22 18 26 28 22 36Z" fill="#88c47e"/><path d="M38 20C36 12 44 8 48 14C52 20 44 24 38 20Z" fill="#88c47e"/><path d="M15 50C9 48 7 42 12 39C16 36 19 44 15 50Z" fill="#a3d99b"/><circle cx="28" cy="28" r="5.5" fill="#ff8fab"/><circle cx="28" cy="28" r="2" fill="#ffe5ec"/><circle cx="48" cy="14" r="3.5" fill="#ffb3c6"/></svg>`,
+    celestial_moon: `<svg viewBox="0 0 64 64" fill="none"><path d="M26 10C18 12 12 19 12 28C12 38 20 46 30 46C35 46 40 44 43 40C35 41 28 35 28 27C28 20 32 14 38 11C34 10 30 9 26 10Z" fill="#ffe082"/><path d="M46 16L48 21L53 23L48 25L46 30L44 25L39 23L44 21L46 16Z" fill="#fff"/><circle cx="16" cy="52" r="2" fill="#ffe082"/><circle cx="52" cy="46" r="1.5" fill="#fff"/></svg>`,
+    minimal_geo: `<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 50V6H50"/><path d="M14 42V14H42" stroke-opacity="0.4"/><rect x="4" y="4" width="4" height="4" fill="currentColor"/></svg>`,
+    art_deco: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 60V4H60"/><path d="M10 54V10H54"/><path d="M16 48V16H48"/><path d="M4 28L28 4M4 42L42 4"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg>`,
+    ribbon_bow: `<svg viewBox="0 0 64 64" fill="none"><path d="M18 18C10 12 4 18 10 26C14 31 18 22 18 18Z" fill="#ff758f"/><path d="M18 18C12 10 18 4 26 10C31 14 22 18 18 18Z" fill="#ff4d6d"/><path d="M18 18L10 36M18 18L36 10" stroke="#ff4d6d" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="18" r="3.5" fill="#c9184a"/></svg>`,
+    sakura_corner: `<svg viewBox="0 0 68 68" fill="none"><path d="M6 62C14 42 32 22 62 6" stroke="#8d6e63" stroke-width="2" stroke-linecap="round"/><g transform="translate(22,22)"><circle cx="0" cy="-6" r="4.5" fill="#ffb7c5"/><circle cx="5.7" cy="-1.8" r="4.5" fill="#ffb7c5"/><circle cx="3.5" cy="4.8" r="4.5" fill="#ffb7c5"/><circle cx="-3.5" cy="4.8" r="4.5" fill="#ffb7c5"/><circle cx="-5.7" cy="-1.8" r="4.5" fill="#ffb7c5"/><circle cx="0" cy="0" r="2.5" fill="#ff4d6d"/></g><g transform="translate(44,12) scale(0.75)"><circle cx="0" cy="-6" r="4.5" fill="#ffc8dd"/><circle cx="5.7" cy="-1.8" r="4.5" fill="#ffc8dd"/><circle cx="3.5" cy="4.8" r="4.5" fill="#ffc8dd"/><circle cx="-3.5" cy="4.8" r="4.5" fill="#ffc8dd"/><circle cx="-5.7" cy="-1.8" r="4.5" fill="#ffc8dd"/><circle cx="0" cy="0" r="2.5" fill="#ff4d6d"/></g></svg>`,
+    lace_scallop: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 60C4 52 10 52 10 44C10 36 18 36 18 28C18 20 28 20 28 18C36 18 36 10 44 10C52 10 52 4 60 4"/><circle cx="10" cy="10" r="2" fill="currentColor"/><circle cx="20" cy="10" r="1.5" fill="currentColor"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/></svg>`
+  },
+  types: {
+    sevgi: `<svg viewBox="0 0 48 48" fill="none"><path d="M14 22C8 20 4 15 4 11C8 11 12 13 15 17M13 27C7 26 4 23 3 20C7 20 10 21 13 24" stroke="#e0457b" stroke-width="2" stroke-linecap="round"/><path d="M34 22C40 20 44 15 44 11C40 11 36 13 33 17M35 27C41 26 44 23 45 20C41 20 38 21 35 24" stroke="#e0457b" stroke-width="2" stroke-linecap="round"/><path d="M24 36C24 36 13 29 13 21.5C13 18.2 15.6 16 18.5 16C20.8 16 22.8 17.3 24 19.2C25.2 17.3 27.2 16 29.5 16C32.4 16 35 18.2 35 21.5C35 29 24 36 24 36Z" fill="#ff4d85"/></svg>`,
+    uzr: `<svg viewBox="0 0 48 48" fill="none"><path d="M10 34C18 34 26 28 32 18C35 13 39 12 42 13C40 16 39 19 40 22C36 24 33 29 28 34C23 39 14 39 10 34Z" fill="#89a8b2"/><path d="M24 24C20 18 13 15 8 16C11 21 16 25 22 26" fill="#b3c8cf"/><path d="M35 15L43 10M39 12.5C38 10 40 8 42 9M37 14C39 15 41 14 41 12" stroke="#5c8d67" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+    dost: `<svg viewBox="0 0 48 48" fill="none" stroke="#ff8c42" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="15" r="5" fill="#ffd166"/><circle cx="31" cy="15" r="5" fill="#06d6a0"/><path d="M9 36C9 29 13 25 17 25C20 25 22 27 24 29C26 27 28 25 31 25C35 25 39 29 39 36"/><path d="M20 31L24 35L28 31" stroke="#ef476f"/></svg>`,
+    bday: `<svg viewBox="0 0 48 48" fill="none"><rect x="10" y="24" width="28" height="14" rx="4" fill="#ff9ebb"/><path d="M10 29C13 32 16 32 19 29C22 32 26 32 29 29C32 32 35 32 38 29" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="22" y="15" width="4" height="9" rx="1" fill="#72efdd"/><path d="M24 7C24 7 27 10.5 27 12.5C27 14.1 25.6 15 24 15C22.4 15 21 14.1 21 12.5C21 10.5 24 7 24 7Z" fill="#ffbe0b"/></svg>`,
+    sogin: `<svg viewBox="0 0 48 48" fill="none"><path d="M26 9C18.5 10.5 13 17 13 25C13 33.8 20.2 41 29 41C34.5 41 39.3 38.2 42 34C34.5 34.5 28 28.5 28 21C28 16.2 30.5 12 34.5 9.5C31.8 8.8 28.9 8.5 26 9Z" fill="#ffd166"/><path d="M10 35H26C28.8 35 31 32.8 31 30C31 27.4 29 25.3 26.5 25C25.6 22.1 22.9 20 19.7 20C15.8 20 12.7 23.1 12.7 27C12.7 27.3 12.7 27.6 12.8 27.9C11.1 28.5 10 30.1 10 32C10 33.7 11.3 35 10 35Z" fill="#a2d2ff" fill-opacity="0.85"/></svg>`,
+    xotira: `<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="26" rx="5" fill="#6d597a"/><rect x="12" y="16" width="24" height="14" rx="2" fill="#f4f1de"/><circle cx="24" cy="23" r="5.5" fill="#3d405b" stroke="#e07a5f" stroke-width="2"/><rect x="15" y="33" width="18" height="3" rx="1.5" fill="#2b2d42"/><circle cx="34" cy="15" r="2" fill="#e07a5f"/></svg>`,
+    tabrik_umumiy: `<svg viewBox="0 0 48 48" fill="none"><rect x="10" y="20" width="28" height="20" rx="3" fill="#ffbe0b"/><rect x="8" y="15" width="32" height="6" rx="2" fill="#fb5607"/><path d="M24 15V40" stroke="#fff" stroke-width="3"/><path d="M24 15C20 15 16 12 18 9C20 6 24 11 24 15Z" fill="#ff006e"/><path d="M24 15C28 15 32 12 30 9C28 6 24 11 24 15Z" fill="#ff006e"/></svg>`,
+    sirli_xat: `<svg viewBox="0 0 48 48" fill="none"><rect x="8" y="12" width="32" height="24" rx="4" fill="#3a0ca3"/><path d="M8 14L24 26L40 14" stroke="#f72585" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="25" r="5" fill="#4cc9f0"/><path d="M24 23V27M22 25H26" stroke="#3a0ca3" stroke-width="1.5"/></svg>`
+  },
+  particles: {
+    sakura_petal: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 2C16 6 20 11 18 17C16 21 12 22 12 22C12 22 8 21 6 17C4 11 8 6 12 2Z" fill="#ffb7c5"/><path d="M12 2L10 6L12 5L14 6L12 2Z" fill="#fff"/></svg>`,
+    paper_plane: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>`,
+    sparkle_4pt: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1C12.5 8 16 11.5 23 12C16 12.5 12.5 16 12 23C11.5 16 8 12.5 1 12C8 11.5 11.5 8 12 1Z"/></svg>`,
+    doodle_heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20C12 20 3 14.5 3 8.5C3 5.8 5 4 7.5 4C9.5 4 11 5.2 12 6.8C13 5.2 14.5 4 16.5 4C19 4 21 5.8 21 8.5C21 14.5 12 20 12 20Z"/></svg>`,
+    solid_heart: `<svg viewBox="0 0 24 24" fill="#ff4d6d"><path d="M12 21C12 21 3 15.2 3 8.8C3 5.8 5.3 3.5 8 3.5C9.8 3.5 11.2 4.5 12 5.8C12.8 4.5 14.2 3.5 16 3.5C18.7 3.5 21 5.8 21 8.8C21 15.2 12 21 12 21Z"/></svg>`,
+    tulip_flower: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 22V13" stroke="#52b788" stroke-width="2" stroke-linecap="round"/><path d="M12 18C9 18 7 15 7 13C10 13 12 15 12 18Z" fill="#74c69d"/><path d="M7 8C7 11.5 9.2 14 12 14C14.8 14 17 11.5 17 8C17 5.5 15 4 14 6L12 4L10 6C9 4 7 5.5 7 8Z" fill="#ff4d6d"/></svg>`,
+    butterfly: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 12C9 6 3 5 3 10C3 13 7 14 12 12Z" fill="#c77dff"/><path d="M12 12C15 6 21 5 21 10C21 13 17 14 12 12Z" fill="#c77dff"/><path d="M12 12C8 14 5 18 8 20C10 21 12 17 12 12Z" fill="#e0aaff"/><path d="M12 12C16 14 19 18 16 20C14 21 12 17 12 12Z" fill="#e0aaff"/><path d="M12 7V18" stroke="#3c096c" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+    music_note: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5L21 3V16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+    balloon: `<svg viewBox="0 0 24 28" fill="none"><ellipse cx="12" cy="10" rx="7" ry="8.5" fill="#ff595e"/><path d="M12 18.5L10 20.5H14L12 18.5Z" fill="#ff595e"/><path d="M12 20.5C12 23 10 25 12 27" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="9.5" cy="7" rx="1.5" ry="2.5" transform="rotate(-20 9.5 7)" fill="#fff" fill-opacity="0.5"/></svg>`,
+    green_leaf: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 20C4 10 12 4 20 4C20 12 14 20 4 20Z" fill="#74c69d"/><path d="M4 20L15 9" stroke="#2d6a4f" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+    crescent_mini: `<svg viewBox="0 0 24 24" fill="#ffd166"><path d="M14 3C9.5 3.8 6 7.8 6 12.5C6 17.7 10.3 22 15.5 22C18.5 22 21.1 20.6 22.8 18.4C18.5 18.7 14.8 15.3 14.8 11C14.8 8.1 16.3 5.5 18.7 4C17.2 3.3 15.6 3 14 3Z"/></svg>`,
+    daisy_flower: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="6" r="3" fill="#fff"/><circle cx="18" cy="12" r="3" fill="#fff"/><circle cx="12" cy="18" r="3" fill="#fff"/><circle cx="6" cy="12" r="3" fill="#fff"/><circle cx="8" cy="8" r="3" fill="#fff"/><circle cx="16" cy="8" r="3" fill="#fff"/><circle cx="16" cy="16" r="3" fill="#fff"/><circle cx="8" cy="16" r="3" fill="#fff"/><circle cx="12" cy="12" r="3.5" fill="#ffb703"/></svg>`,
+    feather_quill: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>`,
+    sun_ray: `<svg viewBox="0 0 24 24" fill="none" stroke="#ff9f1c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5" fill="#ffbf69"/><path d="M12 2V4M12 20V22M4.93 4.93L6.34 6.34M17.66 17.66L19.07 19.07M2 12H4M20 12H22M4.93 19.07L6.34 17.66M17.66 6.34L19.07 4.93"/></svg>`,
+    diamond_gem: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3H18L22 9L12 21L2 9L6 3Z"/><path d="M2 9H22M12 21L8 9L12 3L16 9L12 21Z"/></svg>`,
+    infinity_loop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18.178 8C23.274 8 23.274 16 18.178 16C13.082 16 10.918 8 5.822 8C0.726 8 0.726 16 5.822 16C10.918 16 13.082 8 18.178 8Z"/></svg>`
+  },
+  dividers: {
+    heart_line: `<svg viewBox="0 0 200 20" fill="none"><line x1="10" y1="10" x2="82" y2="10" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/><line x1="118" y1="10" x2="190" y2="10" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.2"/><path d="M100 15C100 15 93 10.8 93 7.2C93 5.4 94.4 4 96.2 4C97.5 4 98.8 4.8 100 6C101.2 4.8 102.5 4 103.8 4C105.6 4 107 5.4 107 7.2C107 10.8 100 15 100 15Z" fill="currentColor"/><circle cx="86" cy="10" r="1.5" fill="currentColor" fill-opacity="0.6"/><circle cx="114" cy="10" r="1.5" fill="currentColor" fill-opacity="0.6"/></svg>`,
+    calligraphy_swirl: `<svg viewBox="0 0 220 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M15 12H85C92 12 95 6 102 6C107 6 110 12 110 12C110 12 113 18 118 18C125 18 128 12 135 12H205"/><circle cx="110" cy="12" r="2.5" fill="currentColor"/></svg>`,
+    star_constellation: `<svg viewBox="0 0 200 20" fill="none"><line x1="20" y1="10" x2="75" y2="10" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"/><line x1="125" y1="10" x2="180" y2="10" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"/><path d="M100 3L101.8 8.2L107 10L101.8 11.8L100 17L98.2 11.8L93 10L98.2 8.2L100 3Z" fill="currentColor"/><circle cx="84" cy="10" r="1.8" fill="currentColor"/><circle cx="116" cy="10" r="1.8" fill="currentColor"/></svg>`,
+    floral_vine: `<svg viewBox="0 0 200 22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M25 11C55 11 70 6 100 11C130 16 145 11 175 11"/><path d="M94 11C91 7 86 7 85 10C88 12 92 12 94 11Z" fill="currentColor" fill-opacity="0.4"/><path d="M106 11C109 15 114 15 115 12C112 10 108 10 106 11Z" fill="currentColor" fill-opacity="0.4"/><circle cx="100" cy="11" r="2.5" fill="currentColor"/></svg>`
+  },
+  stamps: {
+    lipstick_kiss: `<svg viewBox="0 0 48 30" fill="none"><path d="M4 15C10 8 18 6 24 10C30 6 38 8 44 15C36 14 30 15 24 14C18 15 12 14 4 15Z" fill="#e63946" fill-opacity="0.88"/><path d="M6 16.5C13 24 19 26 24 26C29 26 35 24 42 16.5C34 18 29 18.5 24 18C19 18.5 14 18 6 16.5Z" fill="#e63946" fill-opacity="0.88"/></svg>`,
+    postage_stamp: `<svg viewBox="0 0 56 64" fill="none"><path d="M4 4H52V60H4V4Z" fill="#fffaf0" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="9" y="9" width="38" height="46" stroke="currentColor" stroke-opacity="0.4"/><path d="M28 40C28 40 19 34 19 27.5C19 24.5 21.3 22.5 24 22.5C25.8 22.5 27.3 23.5 28 24.8C28.7 23.5 30.2 22.5 32 22.5C34.7 22.5 37 24.5 37 27.5C37 34 28 40 28 40Z" fill="#e63946"/><path d="M12 48C18 45 24 51 30 48C36 45 40 50 44 48" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"/></svg>`,
+    airmail_badge: `<svg viewBox="0 0 80 28" fill="none"><rect x="1" y="1" width="78" height="26" rx="4" stroke="#d90429" stroke-width="1.8"/><rect x="4" y="4" width="72" height="20" rx="2" stroke="#2b2d42" stroke-width="1" stroke-dasharray="4 2"/><text x="40" y="18" text-anchor="middle" fill="#d90429" font-family="sans-serif" font-weight="800" font-size="10" letter-spacing="1.5">PAR AVION</text></svg>`,
+    polaroid_tape: `<svg viewBox="0 0 64 22" fill="none"><path d="M4 2L60 4L58 20L2 18L4 2Z" fill="#f4d58d" fill-opacity="0.65"/><path d="M4 2L2 18M60 4L58 20" stroke="#d4a373" stroke-width="1" stroke-dasharray="2 2"/></svg>`
+  }
+};
+
+const TYPES=[
+{id:'sevgi',e:'❤️',n:'Sevgi xati',h:'Aziz jonim',t:'pink'},
+{id:'uzr',e:'🕊️',n:'Uzrnoma',h:'Qadrli inson',t:'min'},
+{id:'dost',e:'🤝',n:'Do‘stlik maktubi',h:'Aziz do‘stim',t:'fun'},
+{id:'bday',e:'🎂',n:'Tug‘ilgan kun tabrigi',h:'Tug‘ilgan kuningiz muborak',t:'fun'},
+{id:'sogin',e:'🌙',n:'Sog‘inch va minnatdorchilik',h:'Yuragimga yaqin inson',t:'star'},
+{id:'xotira',e:'📸',n:'Bizning xotiralarimiz',h:'Esingdami…',t:'vint'}];
+const TH={
+pink:{n:'Romantik pushti',s:'heart_wax',c:'ribbon_bow',d:'heart_line',p:['solid_heart','sakura_petal','sparkle_4pt'],col:'#c2456b',e:'#d98fa5',k:1},
+gold:{n:'Qora va oltin',s:'crown_wax',c:'art_deco',d:'calligraphy_swirl',p:['sparkle_4pt','diamond_gem'],col:'#c9a24b',e:'#b8923d',a:1},
+vint:{n:'Vintage',s:'heart_wax',c:'vintage_scroll',d:'floral_vine',p:['feather_quill','paper_plane','sparkle_4pt'],col:'#8a6a35',e:'#c9a56a',a:1},
+min:{n:'Minimal oq',s:'star_wax',c:'minimal_geo',d:'calligraphy_swirl',p:['infinity_loop','sparkle_4pt'],col:'#555',e:'#cfd3d8'},
+star:{n:'Yulduzli tun',s:'star_wax',c:'celestial_moon',d:'star_constellation',p:['sparkle_4pt','crescent_mini'],col:'#ffe082',e:'#3a3f8f'},
+fun:{n:'Quvnoq',s:'rose_wax',c:'ribbon_bow',d:'floral_vine',p:['balloon','butterfly','music_note','sparkle_4pt'],col:'#e0457b',e:'#ff8fb8'},
+gul:{n:'Gulzor',s:'rose_wax',c:'floral_branch',d:'floral_vine',p:['tulip_flower','daisy_flower','green_leaf','butterfly'],col:'#4c9a4a',e:'#7fbf72'},
+yurak:{n:'Yuraklar',s:'heart_wax',c:'lace_scallop',d:'heart_line',p:['solid_heart','doodle_heart'],col:'#fff',e:'#d63a6e',k:1},
+sakura:{n:'Sakura',s:'rose_wax',c:'sakura_corner',d:'floral_vine',p:['sakura_petal','butterfly'],col:'#c76a8c',e:'#f2a6bf'},
+tong:{n:'Tong',s:'crown_wax',c:'lace_scallop',d:'calligraphy_swirl',p:['sun_ray','paper_plane','sparkle_4pt'],col:'#b85c7a',e:'#f09a74',a:1}};
+const THEMES=Object.keys(TH),pk=k=>SVG_PACK.particles[k]||'',ico=id=>SVG_PACK.types[id]||SVG_PACK.types.sirli_xat;
+const TX={
+sevgi:["Aziz {to}, har safar sizni o‘ylaganimda yuzimga o‘zi tabassum yuguradi. Siz mening kunlarimga rang, yuragimga sokinlik olib kirdingiz.\nYoningizda bo‘lish — men uchun eng katta baxt. Sizni sevaman va butun umr sevaman.","{to}, bilasizmi, yulduzlar ham sizning ko‘zlaringiz oldida xira tortadi. Sizni uchratganimdan beri hayot menga boshqacha chiroyli ko‘rinadi.\nQo‘lingizni mahkam tutib, abadiy birga yurishni istayman.","Sevgilim {to}, bu maktub — yuragimning bir bo‘lagi. Unda sizga aytolmagan barcha iliq so‘zlarim bor.\nSiz mening dunyodagi eng yaxshi tanlovimsiz. Meni doim shunday sevib yuring."],
+uzr:["Hurmatli {to}, sizni xafa qilganim uchun chin dildan uzr so‘rayman. O‘sha paytda noto‘g‘ri gapirdim va bunga o‘zim ham afsuslanaman.\nSizning ishonchingiz men uchun juda qadrli. Meni kechirsangiz, xursand bo‘laman.","Aziz {to}, o‘z xatomni tushundim. Bahonalar qidirmayman — shunchaki kechirim so‘rayman.\nBizning munosabatimiz men uchun hamma narsadan muhimroq. Bir imkoniyat bering, o‘zimni oqlashga harakat qilaman.","{to}, sukunat og‘ir bo‘lyapti. Yuragimdagi og‘riq sizni xafa qilganimdan.\nMen sizni yo‘qotishni istamayman. Iltimos, meni kechiring va yana avvalgidek gaplashaylik."],
+dost:["Aziz do‘stim {to}, sen bilan o‘tgan har bir kun menga xotira bo‘lib qoladi. Quvonchda ham, qiyinchilikda ham yonimda turding.\nSeni do‘st deb atashdan faxrlanaman. Bizning do‘stligimiz abadiy bo‘lsin!","{to}, do‘st — oilaning tanlab olingan a’zosi, deydilar. Sen mening shunday a’zomsan.\nKulgilarimiz, sirlarimiz va telbalarcha rejalarimiz uchun rahmat. Doim yonimda bo‘l!","Qadrdon {to}, sen shunday insonsanki, yoningda o‘zim bo‘lishim mumkin.\nHar qanday vaqt ishonib qo‘ng‘iroq qilishim mumkin bo‘lgan do‘st borligi — katta baxt. Rahmat senga!"],
+bday:["Aziz {to}, tug‘ilgan kuningiz muborak bo‘lsin! Sizga mustahkam salomatlik, cheksiz baxt va orzularingiz ushalishini tilayman.\nHar kuningiz bayramdek go‘zal o‘tsin!","{to}, yangi yoshingiz sizga quvonch, omad va chiroyli lahzalar olib kelsin!\nSiz bu dunyoni yorqinroq qilasiz. Shunday yaxshi inson bo‘lib qolganingiz uchun rahmat. Tug‘ilgan kun bilan!","Bugun eng ajoyib kun — {to}ning tug‘ilgan kuni!\nBarcha niyatlaringiz ijobat bo‘lsin, atrofingiz doim sevgan insonlar bilan to‘lsin. Sizni chin dildan tabriklayman!"],
+sogin:["Aziz {to}, sizni juda sog‘indim. Masofalar uzoq, lekin yuragim doim yoningizda.\nHayotimdagi barcha yaxshiliklar uchun, sabr va mehringiz uchun cheksiz rahmat.","{to}, bugun sizni eslab, ko‘nglim yumshab ketdi. Siz bergan mehr hech qachon esimdan chiqmaydi.\nIlohim, tez orada ko‘rishaylik. Sizga minnatdorman.","Qadrli {to}, tun cho‘kkanda sizni o‘ylayman. Yoningizda bo‘lgan damlar eng aziz xotiram.\nMen uchun qilgan hamma yaxshiligingiz uchun rahmat. Sog‘inch bilan kutaman."],
+xotira:["{to}, esingdami, birinchi uchrashganimiz kunni? Shu rasmlar orqali o‘sha kunlarga qaytdim.\nHar bir lahza men uchun qadrli. Yana ko‘p-ko‘p xotira yaratamiz!","Bizning xotiralarimiz — hayotimdagi eng chiroyli sahifalar. {to}, siz bilan kulgan va yurgan har bir kun uchun rahmat.\nBu rasmlar doim yuragimda qoladi."]};
+function fx(t){const h=TH[t]||TH.pink,P=h.p;let o=`<div class="fx" style="color:${h.col}">`;for(let i=0;i<14;i++){const s=16+(i*7)%16;o+=`<i style="left:${(i*37+8)%92}%;top:${(i*53+5)%90}%;width:${s}px;height:${s}px;animation-delay:${(i%6)*.8}s;animation-duration:${5+i%4}s">${pk(P[i%P.length])}</i>`}return o+'</div>'}
+function bodyH(b){return esc(b).split('\n').map((x,i)=>`<span style="animation-delay:calc(var(--d,0s) + ${i*.35+.4}s)">${x||'&nbsp;'}</span>`).join('')}
+const FXT={sevgi:{p:['solid_heart','doodle_heart','sparkle_4pt'],d:'up',c:'#ff4d6d'},sogin:{p:['sparkle_4pt','crescent_mini'],d:'dn',c:'#ffd166'},uzr:{p:['feather_quill','sakura_petal','paper_plane'],d:'dn',c:'#89a8b2'},bday:{p:['balloon','sparkle_4pt','music_note'],d:'up',c:'#ff595e',n:34},xotira:{p:['sparkle_4pt','sun_ray','paper_plane'],d:'dn',c:'#e0a030'},dost:{p:['butterfly','sparkle_4pt','sun_ray'],d:'up',c:'#ff8c42'}};
+function burst(ty,t){const th=TH[t]||TH.pink,f=FXT[ty]||{p:th.p,d:'up'};for(let i=0;i<(f.n||26);i++){const x=document.createElement('span'),s=22+Math.random()*26;x.className='cf '+f.d;x.innerHTML=pk(f.p[i%f.p.length]);x.style.cssText=`color:${f.c||th.col};left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:${Math.random()*1.2}s;animation-duration:${3+Math.random()*2}s`;document.body.append(x);setTimeout(()=>x.remove(),6500)}}
+const MODES=[['classic','Classic','Muhr yorilib, konvert ochiladi'],['cinema','Cinematic','Qorong‘i sahna, sekin va dramatik'],['scroll','Scroll','Qadimiy o‘ram xat yoyiladi'],['memory','Memory','Avval suratlar tushadi, so‘ng matn']];
+let cur=null,on=false;try{on=localStorage.getItem('snd')==='1'}catch{}
+let AC=null;const ac=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)());
+function nz(d,f,g,t){const c=ac(),n=c.sampleRate*d|0,b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),q=c.createBiquadFilter(),v=c.createGain();s.buffer=b;q.type=t||'bandpass';q.frequency.value=f;v.gain.value=g;s.connect(q);q.connect(v);v.connect(c.destination);s.start()}
+function tn(f,at,d,g){const c=ac(),o=c.createOscillator(),v=c.createGain(),t=c.currentTime+at;o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(c.destination);o.start(t);o.stop(t+d)}
+function snd(k){if(!on)return;try{const c=ac();c.state==='suspended'&&c.resume();
+if(k==='crack'){nz(.1,3000,.6,'highpass');tn(80,0,.2,.35)}
+else if(k==='open')nz(.7,1500,.3);
+else if(k==='paper'){for(let i=0;i<6;i++)setTimeout(()=>nz(.14,5000,.16,'highpass'),i*110)}
+else if(k==='chime')[660,880,1320].forEach((f,i)=>tn(f,i*.16,1.3,.12))}catch{}}
+const sndL=()=>'Ovoz: '+(on?'yoqilgan':'o‘chiq');
+function togSnd(){on=!on;try{localStorage.setItem('snd',on?'1':'0')}catch{}$('#sb').textContent=sndL();snd('paper')}
+function sec(b){b.nextElementSibling.classList.add('show');b.remove();snd('chime')}
+function reply(){const c=cur;newDraft(c.type);draft.to=c.from||'';draft.from=c.to||'';draft.theme=c.theme;draft.mode=c.mode||'classic';create()}
+function openE(){const e=$('#ev');if(e.dataset.o)return;e.dataset.o=1;const st=$('#st'),m=(cur.mode||'classic'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,k=rm?.1:m==='cinema'?1.5:1,T=(f,t)=>setTimeout(f,t*k*1000),[o,u,x,s]=m==='scroll'?[9,9,.9,1.7]:[.6,1.3,2,2.9];
+$('#hn').classList.add('hide');e.classList.add('go');snd('crack');navigator.vibrate&&navigator.vibrate(30);
+T(()=>{e.classList.add('op');snd('open')},o);T(()=>{e.classList.add('up');snd('paper')},u);T(()=>e.classList.add('out'),x);
+T(()=>{e.classList.add('hide');$('#sb').classList.add('hide');const lt=$('#lt');lt.style.setProperty('--d',(m==='memory'?(cur.photos||[]).length*.4+.8:m==='scroll'?1.2:.2)+'s');lt.classList.remove('hide');snd('chime');burst(cur.type,cur.theme);setTimeout(()=>snd('paper'),300)},s)}
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,uid=null,sample=null,draft=null,view='home',myLetters=[];
+const base=()=>location.href.split('#')[0];
+const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+const hdr=()=>`<div class="top"><div class="logo" onclick="go('home')"><span class="ic">${SVG_PACK.particles.paper_plane}</span>Bir Maktub</div><button class="btn g sm" onclick="go('mine')">Maktublarim</button></div>`;
+function go(v){view=v;if(v!=='read')history.replaceState(null,'',base()+'#');render()}
+
+function letterHTML(l,pv){
+  const T=TYPES.find(t=>t.id===l.type)||TYPES[0],h=TH[l.theme]||TH.pink,S=SVG_PACK,n=(l.body||'').split('\n').length*.35+1.2;
+  const ph=(l.photos||[]).length?`<div class="col">${l.photos.map(p=>`<figure><div class="tape">${S.stamps.polaroid_tape}</div><img src="${esc(p.src)}" alt=""><div>${esc(p.cap)}</div><small>${esc(p.date)}</small></figure>`).join('')}</div>`:'';
+  return `<div class="L t-${esc(l.theme)}" style="--c:${h.col}">${fx(l.theme)}${['tl','tr','bl','br'].map(c=>`<div class="cn ${c}">${S.corners[h.c]}</div>`).join('')}<div class="tp"><div class="ty">${ico(T.id)}</div><div class="rt">${h.a?`<div class="pa">${S.stamps.airmail_badge}</div>`:''}<div class="st">${S.stamps.postage_stamp}</div></div></div><h2 class="hd">${esc(l.to||'Aziz inson')}ga</h2><div class="dv dv1">${S.dividers[h.d]}</div><div class="b">${bodyH(l.body)}</div>${ph}<div class="dv dv2">${S.dividers[h.d]}</div><div class="fo" style="animation-delay:calc(var(--d,0s) + ${n}s)"><div class="sg">— ${esc(l.from||'Sizning yaqiningiz')}</div><div class="sr">${h.k?`<div class="kiss">${S.stamps.lipstick_kiss}</div>`:''}<div class="seal" style="animation-delay:calc(var(--d,0s) + ${n+.4}s)">${S.seals[h.s]}</div></div></div>${l.secret&&!pv?`<div class="sx"><button class="btn sm" onclick="sec(this)">Yashirin xabarni ochish</button><div class="note">${esc(l.secret)}</div></div>`:''}</div>`}
+
+function home(){app.innerHTML=hdr()+`<div class="hero">${fx('pink')}<div class="env-ico">${ico('sirli_xat')}</div><h1>Bir Maktub</h1><p>Yuragingizdagi so‘zlarni chiroyli maktubga aylantiring va yaqinlaringizga havola orqali yuboring. Konvert ochilganda — hissiyot boshlanadi.</p><button class="btn" onclick="newDraft()">Maktub yaratish</button></div>
+<div class="sec"><h2>Maktub turlari</h2></div><div class="grid">${TYPES.map((t,i)=>`<div class="card pick" style="animation-delay:${i*70}ms" onclick="newDraft('${t.id}')"><div class="e">${ico(t.id)}</div><b>${t.n}</b></div>`).join('')}</div>
+<div class="mem-hero"><div class="ico" style="width:40px;margin-bottom:6px">${ico('xotira')}</div><h3>Bizning xotiralarimiz</h3><div>Birga olingan rasmlaringizni kollaj qilib, sana va samimiy so‘zlar bilan raqamli xotira maktubi yarating.</div><br><button class="btn" onclick="newDraft('xotira')">Xotira yaratish</button></div>`}
+
+function newDraft(type){const T=TYPES.find(t=>t.id===type)||TYPES[0];draft={type:T.id,theme:T.t,to:'',from:'',body:'',photos:[],mode:'classic',secret:''};view='create';render()}
+
+function create(){const d=draft,T=TYPES.find(t=>t.id===d.type);
+app.innerHTML=hdr()+`<h2>${d.id?'Maktubni tahrirlash':'Maktub yaratish'}</h2>
+<div class="sec"><b>1. Maktub turi</b></div><div class="grid" style="grid-template-columns:repeat(2,1fr)">${TYPES.map(t=>`<div class="card pick ${t.id===d.type?'on':''}" onclick="draft.type='${t.id}';create()"><div class="e">${ico(t.id)}</div><small>${t.n}</small></div>`).join('')}</div>
+<div class="sec"><b>2. Dizayn</b></div><div class="themes">${THEMES.map(k=>`<div class="sw t-${k} ${k===d.theme?'on':''}" style="--c:${TH[k].col}" onclick="draft.theme='${k}';create()"><div class="sc">${SVG_PACK.corners[TH[k].c]}</div><div class="ss">${SVG_PACK.seals[TH[k].s]}</div><div class="sn">${TH[k].n}</div></div>`).join('')}</div>
+<div class="sec"><b>Ochilish usuli</b> <small>— maktub qanday ochilishini tanlang</small></div><div class="modes">${MODES.map(m=>`<div class="card pick ${m[0]===(d.mode||'classic')?'on':''}" onclick="keep();draft.mode='${m[0]}';create()"><b>${m[1]}</b><small class="mut" style="display:block">${m[2]}</small></div>`).join('')}</div>
+<div class="sec"><b>3. Ismlar</b></div><div class="row"><div><label>Qabul qiluvchi</label><input id="to" value="${esc(d.to)}" placeholder="Masalan: Madina"></div><div><label>Sizning ismingiz</label><input id="fr" value="${esc(d.from)}" placeholder="Masalan: Jasur"></div></div>
+<div class="sec"><b>4. Maktub matni</b></div><textarea id="bd" placeholder="${esc(T.h)}…">${esc(d.body)}</textarea>
+<div class="mut" style="font-size:13px;margin-top:10px">Tayyor matn shablonlari (avval ismlarni yozing, keyin tanlang):</div><div class="tpl">${(TX[d.type]||[]).map((t,i)=>`<div class="card pick" style="text-align:left;padding:10px" onclick="useTx(${i})"><small>${i+1}. ${esc(t.replace(/\{\w+\}/g,'…').slice(0,75))}…</small></div>`).join('')}</div>
+<div class="sec"><b>5. Rasmlar (ixtiyoriy)</b> <small>— kollaj ko‘rinishida chiqadi, 4 tagacha</small></div>
+<div id="phs">${d.photos.map((p,i)=>`<div class="ph"><img src="${esc(p.src)}" alt=""><div><input placeholder="Samimiy so‘z / xotira" value="${esc(p.cap)}" oninput="draft.photos[${i}].cap=this.value"><input type="date" value="${esc(p.date)}" oninput="draft.photos[${i}].date=this.value" style="margin-top:4px"><a class="mut" href="#" onclick="draft.photos.splice(${i},1);keep();create();return false">o‘chirish</a></div></div>`).join('')}</div>
+${d.photos.length<4?`<label class="btn g" style="display:inline-block">Rasm qo‘shish<input type="file" accept="image/*" multiple hidden onchange="addPh(this.files)"></label>`:''}
+<div class="sec"><b>Yashirin xabar</b> <small>— maktub oxirida alohida ochiladi (ixtiyoriy)</small></div><input id="sc" maxlength="300" value="${esc(d.secret||'')}" placeholder="Faqat oxirigacha o‘qigan odam ko‘radi…">
+<div class="sec"><b>6. Ko‘rib chiqish</b></div><div id="pv">${letterHTML(d,1)}</div>
+<div class="row" style="margin-top:18px"><button class="btn" id="sv" onclick="save()">Saqlash va havola olish</button></div><br>`;
+['to','fr','bd','sc'].forEach(i=>$('#'+i).addEventListener('input',()=>{keep();pvText()}))}
+function keep(){const g=i=>document.getElementById(i);if(g('to')){draft.to=g('to').value;draft.from=g('fr').value;draft.body=g('bd').value;draft.secret=g('sc').value}}
+
+function pvText(){const p=$('#pv');if(!p)return;p.querySelector('.hd').textContent=(draft.to||'Aziz inson')+'ga';p.querySelector('.b').innerHTML=bodyH(draft.body);p.querySelector('.sg').textContent='— '+(draft.from||'Sizning yaqiningiz')}
+function useTx(i){keep();draft.body=TX[draft.type][i].replace(/\{to\}/g,draft.to||'aziz inson').replace(/\{from\}/g,draft.from||'men');create();$('#bd').scrollIntoView({block:'center'})}
+function addPh(files){keep();[...files].slice(0,4-draft.photos.length).forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);draft.photos.push({src:c.toDataURL('image/jpeg',.62),cap:'',date:''});create()};im.src=r.result};r.readAsDataURL(f)})}
+
+async function save(){keep();const d=draft;if(!d.to.trim()||!d.body.trim())return toast('Ism va maktub matnini yozing');
+if(!db)return toast('Saqlash hozir ishlamayapti — internetni tekshiring');
+const id=d.id||rid(),doc={type:d.type,theme:d.theme,to:d.to,from:d.from,body:d.body,mode:d.mode||'classic',secret:d.secret||'',photos:d.photos,owner:uid,created:d.created||Date.now()};
+try{await db.collection('letters').doc(id).set(doc);d.id=id;toast('Saqlandi ✓');done(id,doc)}catch(e){toast('Saqlanmadi: '+(/exhausted|invalid-argument/.test(e.code)?'rasmlar katta':'xatolik'))}}
+
+function done(id,l){const url=base()+'#'+id,tx=`💌 ${l.to||''}, sizga maktub bor: `;
+app.innerHTML=hdr()+`<div class="card"><h2>Maktubingiz tayyor</h2><p class="mut">Havolani yuboring — qabul qiluvchi avval yopiq konvertni ko‘radi.</p><input readonly value="${esc(url)}" onclick="this.select()">
+<div class="share"><button class="btn sm" onclick="cp('${url}')">Nusxa</button>
+<a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(tx)}">Telegram</a>
+<a class="btn sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(tx+url)}">WhatsApp</a>
+<button class="btn sm" onclick="cp('${url}');window.open('https://www.instagram.com/direct/inbox/','_blank')">Instagram</button></div></div>
+<div class="sec"><button class="btn g" onclick="openL('${id}')">Konvertni ko‘rish</button></div>`}
+async function cp(u){try{await navigator.clipboard.writeText(u);toast('Havola nusxalandi')}catch{prompt('Havolani nusxalang:',u)}}
+
+async function mine(){app.innerHTML=hdr()+`<h2>Maktublarim</h2><p class="mut" id="ml">Yuklanmoqda…</p>`;
+if(!db||!uid){$('#ml').textContent='Maktublarni ko‘rish uchun tizimga kiring.';return}
+try{const q=await db.collection('letters').where('owner','==',uid).get();myLetters=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.created-a.created);
+$('#ml').outerHTML=myLetters.length?`<div class="grid">${myLetters.map(l=>`<div class="card"><div class="e">${ico(l.type)}</div><b>${esc(l.to)}ga</b><div class="mut" style="font-size:13px">${new Date(l.created).toLocaleDateString('uz')}</div><div class="share"><button class="btn sm" onclick="openL('${l.id}')">Ochish</button><button class="btn g sm" onclick="edit('${l.id}')">Tahrir</button><button class="btn g sm" onclick="del('${l.id}')">O‘chirish</button></div></div>`).join('')}</div>`:`<p class="mut">Hali maktub yo‘q.</p><button class="btn" onclick="newDraft()">Birinchisini yarating</button>`}catch(e){$('#ml').textContent='Yuklab bo‘lmadi'}}
+function edit(id){draft={...myLetters.find(l=>l.id===id),id};view='create';render()}
+async function del(id){if(!confirm('Maktub o‘chirilsinmi? Havola ishlamay qoladi.'))return;await db.collection('letters').doc(id).delete();toast('O‘chirildi');mine()}
+
+function openL(id){history.replaceState(null,'','#'+id);view='read';render()}
+async function read(){const id=location.hash.slice(1);app.innerHTML=`<div class="stage"><p class="mut">Maktub yuklanmoqda…</p></div>`;
+if(!db){app.innerHTML=`<div class="stage"><p class="mut" style="text-align:center">Maktubni yuklab bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.</p></div>`;return}
+let s;try{s=await db.collection('letters').doc(id).get()}catch{s=null}
+if(!s||!s.exists){app.innerHTML=hdr()+`<div class="stage"><h2>Maktub topilmadi</h2><p class="mut">U o‘chirilgan bo‘lishi mumkin.</p><button class="btn" onclick="newDraft()">O‘z maktubingizni yarating</button></div>`;return}
+const l=s.data(),h=TH[l.theme]||TH.pink,m=l.mode||'classic',S=SVG_PACK;cur=l;
+const sl=`<div class="sl"><span class="h1">${S.seals[h.s]}</span><span class="h2">${S.seals[h.s]}</span></div>`,lb=`<div class="lbl">Kimga: <b>${esc(l.to||'Aziz inson')}</b></div>`;
+const ob=m==='scroll'?`<div class="roll" id="ev" onclick="openE()">${sl}${lb}</div>`:`<div class="env" id="ev" onclick="openE()"><div class="bk"></div><div class="pp"></div><div class="ft"></div><div class="fl"></div><div class="ad">${lb}</div><div class="stp">${S.stamps.postage_stamp}</div>${h.a?`<div class="pab">${S.stamps.airmail_badge}</div>`:''}${sl}</div>`;
+app.innerHTML=`<div class="stage m-${m}" id="st" style="--ec:${h.e};--c:${h.col}"><button class="btn g sm snb" id="sb" onclick="togSnd()">${sndL()}</button>${ob}<p class="hint" id="hn">${esc(l.from||'Kimdir')}dan ${esc(l.to||'sizga')}ga maktub — ochish uchun bosing</p>
+<div id="lt" class="hide m-${m}" style="width:100%">${letterHTML(l)}<div class="end"><button class="btn" onclick="reply()"><span class="ic">${S.particles.paper_plane}</span> Javob yozish</button></div></div></div>`}
+const VER='v1.0',SOCIALS=[['instagram','Instagram','https://instagram.com/mr.togayev_','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>'],['telegram','Telegram','https://t.me/jaskacore','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5 2.8 10.7l5.4 2 2 6.2 3-3.6 4.9 3.6z"/><path d="M8.2 12.7 21.5 3.5"/></svg>']];
+const socials=sm=>`<div class="soc${sm?' sm':''}">${SOCIALS.map(s=>`<a class="${s[0]}" href="${s[2]}" target="_blank" rel="noopener noreferrer" aria-label="${s[1]}">${s[3]}<span>${s[1]}</span></a>`).join('')}</div>`;
+const foot=()=>`<footer class="ft2"><div class="fl2"><button class="lk" onclick="go('about')">Muallif haqida</button><button class="lk" onclick="go('contact')">Aloqa</button><button class="lk" onclick="go('privacy')">Maxfiylik siyosati</button></div>${socials(1)}<p>© 2026 Bir Maktub — Loyiha muallifi Jasurbek Tog‘ayev</p><span class="ver">${VER}</span></footer>`;
+function about(){app.innerHTML=hdr()+`<div class="pg"><div class="ab-h"><div class="env-ico">${ico('sirli_xat')}</div><h1>Muallif haqida</h1><span class="ver">${VER}</span></div>
+<div class="card"><h3>Jasurbek Tog‘ayev</h3><p class="mut" style="margin:0">Bir Maktub loyihasi muallifi va yaratuvchisi.</p>${socials()}</div>
+<div class="card"><h3>Nega Bir Maktub?</h3><p>Bugun xabarlar soniyada yuboriladi va soniyada unutiladi. Bir Maktub shu shoshqaloqlikda bir lahza to‘xtab, yurakdagi gapni chiroyli maktub shaklida aytish uchun yaratildi.</p><p>Maqsad oddiy: sevgi, sog‘inch, uzr, minnatdorchilik yoki tabrik so‘zlarini o‘zingiz tanlagan dizayn, muhr va ochilish effekti bilan yaqin insoningizga havola orqali yetkazish — konvert ochilgan lahzaning hayajoni bilan.</p></div>
+<div class="grid"><div class="card"><div class="e">${ico('sevgi')}</div><b>Samimiy</b><p class="mut" style="margin:4px 0 0;font-size:14px">Har bir maktub yurakdan.</p></div><div class="card"><div class="e">${ico('bday')}</div><b>Chiroyli</b><p class="mut" style="margin:4px 0 0;font-size:14px">Dizayn va ochilish effektlari.</p></div><div class="card"><div class="e">${ico('xotira')}</div><b>Yengil</b><p class="mut" style="margin:4px 0 0;font-size:14px">Telefonda ham silliq.</p></div></div>
+<div class="row"><button class="btn" onclick="go('contact')">Murojaat qilish</button><button class="btn g" onclick="go('home')">Maktub yozish</button></div></div>`}
+let ccat='Fikr';const CH={'Fikr':'Sayt haqida fikringizni yozing…','Taklif':'Qanday yangi imkoniyat qo‘shilsin?','Hamkorlik':'Hamkorlik taklifingiz: qanday loyiha va maqsad?','Xato':'Nima bo‘ldi? Qaysi qurilma va brauzerda? Qadamlarni yozing.'};
+function contact(){app.innerHTML=hdr()+`<div class="pg"><h1>Aloqa</h1><p class="mut">Fikr, taklif, hamkorlik yoki xato haqida yozing — har bir xabar o‘qiladi.</p><div class="chips">${Object.keys(CH).map(k=>`<button class="chip ${k===ccat?'on':''}" data-k="${k}" onclick="setCat('${k}')">${k==='Xato'?'Xato haqida':k}</button>`).join('')}</div><textarea id="cm" rows="6" maxlength="1500" placeholder="${CH[ccat]}"></textarea><input id="cn" maxlength="60" placeholder="Ismingiz (ixtiyoriy)" style="margin-top:10px"><div class="row"><button class="btn" onclick="sendMsg()">Telegram orqali yuborish</button><button class="btn g" onclick="copyMsg()">Nusxalash</button></div><p class="mut" style="font-size:13px">Xabar saytga saqlanmaydi: tugma Telegram'ni tayyor matn bilan ochadi. Telegram ishlamasa, matnni nusxalab Instagram orqali yuborishingiz mumkin.</p><div class="sec"><h3>Ijtimoiy tarmoqlar</h3></div>${socials()}</div>`}
+function setCat(k){ccat=k;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.k===k));$('#cm').placeholder=CH[k]}
+function msg(){const t=$('#cm').value.trim(),n=$('#cn').value.trim();if(!t){toast('Avval xabar yozing');return null}return `[${ccat}] ${t}`+(n?`\n— ${n}`:'')+`\n(Bir Maktub ${VER})`}
+function sendMsg(){const m=msg();if(m&&!window.open('https://t.me/jaskacore?text='+encodeURIComponent(m),'_blank','noopener'))toast('Havola ochilmadi — “Nusxalash” ni bosing')}
+async function copyMsg(){const m=msg();if(!m)return;try{await navigator.clipboard.writeText(m);toast('Nusxalandi')}catch{const a=$('#cm');a.select();toast('Matnni belgilang va nusxalang')}}
+function privacy(){const S=[['Qanday ma’lumotlar saqlanadi','Siz yaratgan maktubning matni, qabul qiluvchi va o‘zingizning ismingiz, tanlangan tur, dizayn va ochilish usuli, yashirin xabar, qo‘shgan rasmlaringiz va ularning izohlari, yaratilgan sana hamda maktub egasini belgilash uchun texnik foydalanuvchi identifikatori.'],
+['Qayerda saqlanadi','Maktublar Google Firebase (Firestore) ma’lumotlar bazasida saqlanadi; kirish anonim identifikator orqali bo‘ladi, ro‘yxatdan o‘tish shart emas. Sayt sizdan parol, telefon raqami yoki bank kartasi ma’lumotlarini so‘ramaydi.'],
+['Kim ko‘ra oladi','Maktub havolasini bilgan har bir kishi uni ochib o‘qiy oladi. Maktublar umumiy ro‘yxatda ko‘rsatilmaydi, lekin shu sababli havolani faqat maktub egasiga yuboring va parol, karta yoki hujjat raqami kabi o‘ta shaxsiy ma’lumotlarni yozmang.'],
+['Rasmlar','Qo‘shgan rasmlaringiz maktub bilan birga saqlanadi va havola egasiga ko‘rinadi. Faqat o‘zingizga tegishli yoki egasi ruxsat bergan rasmlarni yuklang.'],
+['Qurilmangizdagi ma’lumotlar','Ovoz sozlamasi brauzeringiz xotirasida saqlanadi. Sayt reklama yoki kuzatuv cookie’larini ishlatmaydi va ma’lumotlaringizni reklama uchun uchinchi tomonga bermaydi. GitHub Pages va Google Firebase o‘zlarining texnik jurnallarini yuritishi mumkin.'],
+['O‘chirish','“Maktublarim” bo‘limidan istalgan maktubni o‘chirishingiz mumkin — o‘chirilgach, havola ishlamaydi. Ro‘yxat faqat maktub yaratilgan brauzerda ko‘rinadi (brauzer ma’lumotlari tozalansa, ro‘yxat yo‘qoladi, havolalar esa ishlayveradi). Yordam kerak bo‘lsa, “Aloqa” orqali yozing.'],
+['Taqiqlangan mazmun','Haqorat, tahdid, shaxsiy hayotni buzish va qonunga zid mazmundagi maktublar taqiqlanadi. Bunday maktub haqida “Aloqa” orqali xabar bering.'],
+['O‘zgarishlar','Ushbu siyosat yangilanishi mumkin. Eng so‘nggi tahrir sanasi yuqorida ko‘rsatiladi.']];
+app.innerHTML=hdr()+`<div class="pg"><h1>Maxfiylik siyosati</h1><p class="mut">Oxirgi yangilanish: 2026-yil 3-dekabr · ${VER}</p><div class="card"><b>Qisqacha:</b> maktublaringiz sizniki. Ularni faqat havola orqali, siz tanlagan odam ko‘radi.</div>${S.map((s,i)=>`<div class="card"><h3>${i+1}. ${s[0]}</h3><p style="margin:0">${s[1]}</p></div>`).join('')}<div class="row"><button class="btn" onclick="go('contact')">Savol bormi? Yozing</button></div></div>`}
+function render(){window.scrollTo(0,0);const f=$('#fw');if(!f.firstChild)f.innerHTML=foot();f.style.display=view==='read'?'none':'';({home,create,mine,read,about,contact,privacy})[view]()}
+addEventListener('hashchange',()=>{if(location.hash.length>1){view='read';render()}});
+(async()=>{
+if(location.hash.length>1)view='read';
+const [d,u]=await Promise.all([claude.use('db').catch(()=>null),claude.use('user').catch(()=>null)]);
+db=d;try{uid=u?await u.id():null}catch{}
+render()})();
+render();
+</script></body></html>
