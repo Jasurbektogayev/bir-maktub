@@ -21,4 +21,4 @@ Maktub yarating → havolani boshqa brauzer/telefonda oching → konvert ochilis
 ## Eslatma
 - Rasmlar maktub bilan birga Firestore'da saqlanadi (hujjat chegarasi 1 MB; ilova rasmlarni 520 px gacha kichraytiradi, 4 tagacha).
 - Spamdan himoya uchun keyinroq Firebase **App Check** ni yoqishni tavsiya qilamiz.
-- Siyosatdagi gaplar (Firebase, anonim kirish) shu sozlamaga mos yozilgan; boshqa xizmat qo‘shsangiz, "Maxfiylik siyosati"ni yangilang.
+- Siyosatdagi gaplar (Firebase, anonim kirish) shu sozlamaga mos yozilgan; boshqa xizmat qo‘shsangiz, "Maxfiylik siyosati"ni yangilang1.
